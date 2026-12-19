@@ -1,0 +1,16 @@
+{
+  "name": "authoring-issues-and-prs",
+  "owner": {
+    "name": "Ricardo Decal"
+  },
+  "metadata": {
+    "description": "Write GitHub issues, pull requests, and comments for maintainers."
+  },
+  "plugins": [
+    {
+      "name": "authoring-issues-and-prs",
+      "source": "./",
+      "version": "0.1.0"
+    }
+  ]
+}

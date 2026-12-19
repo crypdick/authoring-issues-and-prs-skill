@@ -1,0 +1,51 @@
+# GitHub issues
+
+Identify which repo owns the behavior. For example, a deployment chart
+can pass the wrong setting to a server that handles it correctly. Search
+open and closed issues there by symptom **and** mechanism. If an issue
+already covers the failure, use it for new evidence instead of opening
+a duplicate.
+
+Ask what one PR could close. If fixing one mechanism leaves a separately
+reproducible failure, track them separately. Don't split symptoms of the
+same cause. If it's unclear whether a trade-off is acceptable, ask about
+the user's expected behavior and use case before classifying it.
+
+## Trace a failure before writing
+
+Follow the operation through the affected revision. Identify who owns
+the state and where behavior first diverges from what you expect. Test
+competing explanations with a measurement or change that distinguishes them.
+
+Reduce the failure to a minimal runnable example. Replace real data with
+synthetic inputs and remove unrelated tasks. Run it and a control that
+changes one thing. Check for the same failure in both the original run
+and the reduced case, not just a similar symptom. Link the relevant code.
+If the cause remains unclear, say what you ruled out and what's unknown.
+
+## Write the issue
+
+Title the observed problem, not the experiment. Name a trigger only if
+you isolated it. Open with the operation, expected behavior and failure
+before giving the diagnosis or measurements.
+
+- Mid-story: “The last chunk starts at byte zero.”
+- With context: “Resuming an interrupted download should append the
+  remaining bytes. Instead, the client overwrites the start of the file
+  with the last chunk.”
+
+### What to include
+
+- **Bug:** Give the shortest verified repro below the finding: version,
+  setup, complete input, command, control and decisive output. For parity
+  bugs, run the same case on the reference implementation. Fold long scripts
+  under `<details>`. On edits too, check that someone can reproduce the failure
+  without the original benchmark suite. A run link or proposed test
+  isn't a repro. If you can't reproduce it independently, identify the
+  missing condition and distinguish what you actually verified.
+- **Feature:** Name the missing capability and why it matters. A tracking
+  issue may need only a sentence or two. Don't prescribe an implementation
+  unless the choice matters.
+- **Investigation:** State the question and result. Show controls that
+  distinguish plausible causes. Keep workload details only when needed
+  to interpret the comparison. Put raw measurements below the conclusion.

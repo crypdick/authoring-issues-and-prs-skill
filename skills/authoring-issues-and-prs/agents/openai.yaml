@@ -1,0 +1,4 @@
+interface:
+  display_name: "Authoring Issues and PRs"
+  short_description: "Write issues, PRs, and comments for maintainers"
+  default_prompt: "Use $authoring-issues-and-prs to draft a concise, evidence-backed GitHub issue for the upstream maintainer."

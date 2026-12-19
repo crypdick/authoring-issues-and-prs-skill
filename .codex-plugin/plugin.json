@@ -1,0 +1,25 @@
+{
+  "name": "authoring-issues-and-prs",
+  "version": "0.1.0",
+  "description": "Draft and edit GitHub issues, pull requests, and review comments using evidence from code, tests, and discussions.",
+  "author": {
+    "name": "Ricardo Decal"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Authoring Issues and PRs",
+    "shortDescription": "Write issues, PRs, and comments for maintainers",
+    "developerName": "Ricardo Decal",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Draft a GitHub issue from this failing test",
+      "Write a PR description for this branch",
+      "Draft an inline review comment for this regression"
+    ]
+  }
+}

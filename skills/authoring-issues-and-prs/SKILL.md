@@ -1,0 +1,58 @@
+---
+name: authoring-issues-and-prs
+description: Draft or edit GitHub issues, pull request titles and descriptions, thread replies, and inline review comments. Use for bug reports, feature requests, and investigations headed upstream.
+---
+
+# Write for the maintainer
+
+Drafting doesn't authorize posting. Follow the target repo's contributor
+instructions and templates. Read the guidance for the item you're writing:
+
+- [Issues](references/issues.md): triage, reproduce and write a bug report,
+  feature request or investigation. Use this for rewrites too.
+- [Pull requests](references/pull-requests.md): check the patch, assess its
+  tests and write the title and description, including for stacked PRs.
+- For a thread reply or inline review, use the comments section below.
+
+## Give the reader context
+
+Assume readers know their project but haven't seen your benchmarks, logs or
+previous conversation. Read the opening without the title or thread. Can
+a maintainer tell what the caller wanted to do and why the result matters?
+
+Read the thread before editing. Integrate new evidence in the original
+description instead of appending updates. Link evidence where it supports
+a claim. Say why a related issue matters (what its fix would leave broken,
+for example) or omit it. Don't end with a list of issue numbers. Prefer
+descriptive links to bare URLs or long SHAs.
+
+Use evidence the intended audience can access. For a public report, replace
+private links and data with a sanitized excerpt or synthetic example.
+
+## Comments and reviews
+
+Read the relevant code at the reviewed revision. Add only what's new:
+a correction, trigger, measurement or specific request. If the thread
+already covers it, tell the user instead of posting a recap.
+
+For inline feedback, point to the exact line. Say what should happen, what
+happens instead and why this line matters. State a known problem directly.
+Distinguish a bug the PR introduces from one it preserves.
+
+## Final edit and labels
+
+Use the `unslop` skill if available. Cut repetition, investigation history
+and disclaimers against claims nobody made. Scope the finding directly:
+“The new parser was faster on all 13 files both parsers could read.”
+Keep uncertainty that changes the diagnosis or decision: “Memory pressure
+looks likely; exit reasons are unknown.”
+
+When creating or editing an issue or PR on GitHub, add appropriate existing
+labels from that repo unless the user limits the edit to specific fields.
+Check their definitions and usage: e.g. `bug` for broken behavior, `enhancement`
+for a feature request, `perf` for a performance problem, `fyi` for a report
+that asks for no change. Preserve existing labels. Don't infer release
+priority, blockers or review status.
+
+Update the intended item in place. Read back the title, body and labels.
+Check that they describe the same problem. Leave other people's comments alone.
