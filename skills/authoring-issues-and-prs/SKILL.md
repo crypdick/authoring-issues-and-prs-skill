@@ -21,10 +21,11 @@ previous conversation. Read the opening without the title or thread. Can
 a maintainer tell what the caller wanted to do and why the result matters?
 
 Read the thread before editing. Integrate new evidence in the original
-description instead of appending updates. Link evidence where it supports
-a claim. Say why a related issue matters (what its fix would leave broken,
-for example) or omit it. Don't end with a list of issue numbers. Prefer
-descriptive links to bare URLs or long SHAs.
+description instead of appending updates. If a maintainer asked a question
+there, the edited description should answer it. Link evidence where it
+supports a claim. Say why a related issue matters (what its fix would leave
+broken, for example) or omit it. Don't end with a list of issue numbers.
+Prefer descriptive links to bare URLs or long SHAs.
 
 Use evidence the intended audience can access. For a public report, replace
 private links and data with a sanitized excerpt or synthetic example.
@@ -35,6 +36,11 @@ Read the relevant code at the reviewed revision. Add only what's new:
 a correction, trigger, measurement or specific request. If the thread
 already covers it, tell the user instead of posting a recap.
 
+Shape an evidence comment like an issue: what is new for this thread in
+one to three sentences, then tables and methodology folded under
+`<details>`. Edit your earlier comment on the thread rather than adding
+a second. Before deleting or merging a comment, check what links to it.
+
 For inline feedback, point to the exact line. Say what should happen, what
 happens instead and why this line matters. State a known problem directly.
 Distinguish a bug the PR introduces from one it preserves.
@@ -42,7 +48,9 @@ Distinguish a bug the PR introduces from one it preserves.
 ## Final edit and labels
 
 Reread the finished draft against this guidance before you show or post
-it. A first draft usually carries more than the reader needs. When
+it. Recompute each number in the visible part from the evidence below it;
+a range in the opening should be the range in the table. A first draft
+usually carries more than the reader needs. When
 reviewing or revising, cut before adding: new context in the visible body
 should replace something, not stack on top of it.
 
