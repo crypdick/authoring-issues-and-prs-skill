@@ -34,15 +34,44 @@ before giving the diagnosis or measurements.
   remaining bytes. Instead, the client overwrites the start of the file
   with the last chunk.”
 
+### Shape the body
+
+A good issue lets a maintainer decide what to do from the first screen.
+Before drafting, sort what you have:
+
+- **Essential:** the maintainer can't act without it. The problem, the
+  expected behavior, the decisive evidence, the request, and how sure
+  you are.
+- **Appendix:** worth looking up, not worth reading first. Repro scripts,
+  full measurements, causes you ruled out, and how you measured (harness,
+  build, cluster shape).
+- **Superfluous:** investigation history, facts already stated, answers
+  to claims nobody made, comparisons beyond the one that makes the point,
+  and related issues that don't change what to do. Delete these.
+
+Keep the essential part visible and short. A few hundred words and one
+table or output is typical; a longer one should earn it. Put **Expected**
+directly under the opening rather than at the end. Fold appendix material
+under `<details>` below it, with measurement methodology last.
+
+State each fact once. A point made in the opening doesn't need a bullet
+and a closing line as well. Say what you measured and what you inferred
+in one place instead of hedging each sentence.
+
+Write repro scripts a person can read top to bottom. Use a Python script
+when the steps need more than a few commands. Don't nest heredocs or
+shells to generate files; show each file as its own block. Folding a
+script doesn't make it readable. Run the script in the form you post.
+
 ### What to include
 
 - **Bug:** Give the shortest verified repro below the finding: version,
   setup, complete input, command, control and decisive output. For parity
-  bugs, run the same case on the reference implementation. Fold long scripts
-  under `<details>`. On edits too, check that someone can reproduce the failure
-  without the original benchmark suite. A run link or proposed test
-  isn't a repro. If you can't reproduce it independently, identify the
-  missing condition and distinguish what you actually verified.
+  bugs, run the same case on the reference implementation. On edits too,
+  check that someone can reproduce the failure without the original
+  benchmark suite. A run link or proposed test isn't a repro. If you can't
+  reproduce it independently, identify the missing condition and
+  distinguish what you actually verified.
 - **Feature:** Name the missing capability and why it matters. A tracking
   issue may need only a sentence or two. Don't prescribe an implementation
   unless the choice matters.

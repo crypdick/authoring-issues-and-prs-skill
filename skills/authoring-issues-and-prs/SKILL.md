@@ -41,6 +41,11 @@ Distinguish a bug the PR introduces from one it preserves.
 
 ## Final edit and labels
 
+Reread the finished draft against this guidance before you show or post
+it. A first draft usually carries more than the reader needs. When
+reviewing or revising, cut before adding: new context in the visible body
+should replace something, not stack on top of it.
+
 Use the `unslop` skill if available. Cut repetition, investigation history
 and disclaimers against claims nobody made. Scope the finding directly:
 “The new parser was faster on all 13 files both parsers could read.”
