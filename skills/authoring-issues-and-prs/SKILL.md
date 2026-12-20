@@ -21,11 +21,10 @@ previous conversation. Read the opening without the title or thread. Can
 a maintainer tell what the caller wanted to do and why the result matters?
 
 Read the thread before editing. Integrate new evidence in the original
-description instead of appending updates. If a maintainer asked a question
-there, the edited description should answer it. Link evidence where it
-supports a claim. Say why a related issue matters (what its fix would leave
-broken, for example) or omit it. Don't end with a list of issue numbers.
-Prefer descriptive links to bare URLs or long SHAs.
+description instead of appending updates. Link evidence where it supports
+a claim. Say why a related issue matters (what its fix would leave broken,
+for example) or omit it. Don't end with a list of issue numbers. Prefer
+descriptive links to bare URLs or long SHAs.
 
 Use evidence the intended audience can access. For a public report, replace
 private links and data with a sanitized excerpt or synthetic example.

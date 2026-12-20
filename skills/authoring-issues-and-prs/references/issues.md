@@ -21,7 +21,9 @@ it costs. Don't present it as a bug, and don't drop it either.
 Follow the operation through the affected revision. Identify who owns
 the state and where behavior first diverges from what you expect. Test
 competing explanations with a measurement or change that distinguishes them.
-Before reporting a dependency or bundled build, try its newest release.
+When the problem sits in a dependency or a bundled build, such as an
+interpreter or a library, test its latest release first. If that already
+fixes it, the issue becomes “upgrade to X”.
 
 Reduce the failure to a minimal runnable example. Replace real data with
 synthetic inputs and remove unrelated tasks. Run it and a control that
@@ -37,7 +39,8 @@ stand-in against the real path before trusting it.
 
 Title the observed problem, not the experiment. Name a trigger only if
 you isolated it. Open with the operation, expected behavior and failure
-before giving the diagnosis or measurements.
+before giving the diagnosis or measurements. A maintainer should know
+from the opening what is wrong and why it matters to them.
 
 - Mid-story: “The last chunk starts at byte zero.”
 - With context: “Resuming an interrupted download should append the
