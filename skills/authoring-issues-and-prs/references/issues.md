@@ -5,12 +5,16 @@ can pass the wrong setting to a server that handles it correctly. Search
 open and closed issues there by symptom **and** mechanism. If an issue
 already covers the failure, use it for new evidence instead of opening
 a duplicate. Search again for each thing you plan to ask for: an open
-issue may already track one of them.
+issue may already track one of them. If your finding changes what an open
+issue should ask for, edit that issue. Don't open a second one that
+contradicts it.
 
 Ask what one PR could close. If fixing one mechanism leaves a separately
-reproducible failure, track them separately. Don't split symptoms of the
-same cause. If it's unclear whether a trade-off is acceptable, ask about
-the user's expected behavior and use case before classifying it.
+reproducible failure, track them separately. A finding with two causes
+that different changes would fix, such as a version bump and a build
+choice, is two issues. Don't split symptoms of the same cause. If it's
+unclear whether a trade-off is acceptable, ask about the user's expected
+behavior and use case before classifying it.
 
 Read the design note or header comment for a mechanism before calling
 its behavior a defect. If the cost is by design, say so and show what
@@ -21,9 +25,6 @@ it costs. Don't present it as a bug, and don't drop it either.
 Follow the operation through the affected revision. Identify who owns
 the state and where behavior first diverges from what you expect. Test
 competing explanations with a measurement or change that distinguishes them.
-When the problem sits in a dependency or a bundled build, such as an
-interpreter or a library, test its latest release first. If that already
-fixes it, the issue becomes “upgrade to X”.
 
 Reduce the failure to a minimal runnable example. Replace real data with
 synthetic inputs and remove unrelated tasks. Run it and a control that
