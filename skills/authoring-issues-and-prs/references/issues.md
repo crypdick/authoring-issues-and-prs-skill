@@ -4,18 +4,26 @@ Identify which repo owns the behavior. For example, a deployment chart
 can pass the wrong setting to a server that handles it correctly. Search
 open and closed issues there by symptom **and** mechanism. If an issue
 already covers the failure, use it for new evidence instead of opening
-a duplicate.
+a duplicate. Search again for each thing you plan to ask for: an open
+issue may already track one of them.
 
 Ask what one PR could close. If fixing one mechanism leaves a separately
 reproducible failure, track them separately. Don't split symptoms of the
 same cause. If it's unclear whether a trade-off is acceptable, ask about
 the user's expected behavior and use case before classifying it.
 
+Read the design note or header comment for a mechanism before calling
+its behavior a defect. If the cost is by design, say so and show what
+it costs. Don't present it as a bug, and don't drop it either.
+
 ## Trace a failure before writing
 
 Follow the operation through the affected revision. Identify who owns
 the state and where behavior first diverges from what you expect. Test
 competing explanations with a measurement or change that distinguishes them.
+When the problem sits in a dependency or a bundled build, such as an
+interpreter or a library, test its latest release first. If that already
+fixes it, the issue becomes “upgrade to X”.
 
 Reduce the failure to a minimal runnable example. Replace real data with
 synthetic inputs and remove unrelated tasks. Run it and a control that
@@ -23,11 +31,16 @@ changes one thing. Check for the same failure in both the original run
 and the reduced case, not just a similar symptom. Link the relevant code.
 If the cause remains unclear, say what you ruled out and what's unknown.
 
+Drive the system's own entry point where you can. A stand-in that
+imitates its calls can miss the one detail that matters, so check any
+stand-in against the real path before trusting it.
+
 ## Write the issue
 
 Title the observed problem, not the experiment. Name a trigger only if
 you isolated it. Open with the operation, expected behavior and failure
-before giving the diagnosis or measurements.
+before giving the diagnosis or measurements. A maintainer should know
+from the opening what is wrong and why it matters to them.
 
 - Mid-story: “The last chunk starts at byte zero.”
 - With context: “Resuming an interrupted download should append the
@@ -57,6 +70,10 @@ under `<details>` below it, with measurement methodology last.
 State each fact once. A point made in the opening doesn't need a bullet
 and a closing line as well. Say what you measured and what you inferred
 in one place instead of hedging each sentence.
+
+Ask for what the evidence supports. A fix worked out from reading source
+is a hypothesis until you measure it: label it or leave it out. When
+the cause is open, ask for the cause.
 
 Write repro scripts a person can read top to bottom. Use a Python script
 when the steps need more than a few commands. Don't nest heredocs or
