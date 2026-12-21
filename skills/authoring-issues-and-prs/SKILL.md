@@ -29,6 +29,15 @@ descriptive links to bare URLs or long SHAs.
 Use evidence the intended audience can access. For a public report, replace
 private links and data with a sanitized excerpt or synthetic example.
 
+When retesting a bug, distinguish “did not reproduce” from “fixed.”
+Check that the test reached the original trigger. Another change can mask
+the bug, or an earlier failure can prevent the test from reaching it.
+
+For comparisons, account for the full set of trials, including failures,
+timeouts and missing results. Scope speed claims to matched completions:
+“Faster on all eight jobs both systems finished; two others timed out on
+ours,” not “Faster on all ten.”
+
 ## Comments and reviews
 
 Read the relevant code at the reviewed revision. Add only what's new:
@@ -37,8 +46,14 @@ already covers it, tell the user instead of posting a recap.
 
 Shape an evidence comment like an issue: what is new for this thread in
 one to three sentences, then tables and methodology folded under
-`<details>`. Edit your earlier comment on the thread rather than adding
-a second. Before deleting or merging a comment, check what links to it.
+`<details>`.
+
+Correct errors and add missing results from the same experiment in your
+original comment. On a thread tracking successive experiments, give each
+new experiment its own comment. If it disproves an earlier hypothesis,
+correct the earlier comment and link to the new evidence. Preserve the
+original observations. Before deleting or merging a comment, check what
+links to it.
 
 For inline feedback, point to the exact line. Say what should happen, what
 happens instead and why this line matters. State a known problem directly.
