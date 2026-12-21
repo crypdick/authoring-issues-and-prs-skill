@@ -61,7 +61,9 @@ Before drafting, sort what you have:
   build, cluster shape).
 - **Superfluous:** investigation history, facts already stated, answers
   to claims nobody made, comparisons beyond the one that makes the point,
-  and related issues that don't change what to do. Delete these.
+  related issues that don't change what to do, and anything the reader
+  would assume: that a table was measured, or that an issue with an open
+  cause proposes no fix. Delete these.
 
 Keep the essential part visible and short. A few hundred words and one
 table or output is typical; a longer one should earn it. Put **Expected**
@@ -70,7 +72,8 @@ under `<details>` below it, with measurement methodology last.
 
 State each fact once. A point made in the opening doesn't need a bullet
 and a closing line as well. Say what you measured and what you inferred
-in one place instead of hedging each sentence.
+in one place instead of hedging each sentence. That line is for limits
+the reader couldn't guess, not for restating that results are results.
 
 Ask for what the evidence supports. A fix worked out from reading source
 is a hypothesis until you measure it: label it or leave it out. When
