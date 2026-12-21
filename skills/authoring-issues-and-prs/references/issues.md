@@ -26,6 +26,10 @@ Follow the operation through the affected revision. Identify who owns
 the state and where behavior first diverges from what you expect. Test
 competing explanations with a measurement or change that distinguishes them.
 
+Treat performance regressions as bugs regardless of label. Separate
+evidence that a mechanism exists from evidence of its cost. Counting
+redundant calls doesn't tell you how much latency they added.
+
 Reduce the failure to a minimal runnable example. Replace real data with
 synthetic inputs and remove unrelated tasks. Run it and a control that
 changes one thing. Check for the same failure in both the original run
@@ -39,8 +43,9 @@ stand-in against the real path before trusting it.
 ## Write the issue
 
 Title the observed problem, not the experiment. Name a trigger only if
-you isolated it. Open with the operation, expected behavior and failure
-before giving the diagnosis or measurements. A maintainer should know
+you isolated it. Open with the operation, expected behavior and failure.
+Explain the best-supported mechanism in that opening before giving
+measurements. A maintainer should know
 from the opening what is wrong and why it matters to them.
 
 - Mid-story: “The last chunk starts at byte zero.”

@@ -61,12 +61,24 @@ Distinguish a bug the PR introduces from one it preserves.
 
 ## Final edit and labels
 
-Reread the finished draft against this guidance before you show or post
-it. Recompute each number in the visible part from the evidence below it;
-a range in the opening should be the range in the table. A first draft
-usually carries more than the reader needs. When
-reviewing or revising, cut before adding: new context in the visible body
-should replace something, not stack on top of it.
+Review the finished text before showing or posting it. For a bug or
+performance regression, point to both of these in the body itself:
+
+- The opening states the operation, expected and actual behavior, and
+  best-supported mechanism before the numbers. If the cause is unknown,
+  name the observed failure instead of guessing.
+- The reader can run the tested repro and one-variable control at the
+  affected revision, see the decisive output, and tell what it proves.
+  If blocked, name the missing condition and narrow the claim. Benchmark
+  links alone don't count.
+
+Fix gaps before posting. For delegated work, review the actual draft or
+read back the posted body against the same checks, not just the agent's
+summary, URL or labels.
+
+Recompute each visible number from the supporting evidence. A range
+in the opening should match the table. When revising, replace weaker
+context rather than stacking new material on top of it.
 
 Use the `unslop` skill if available. Cut repetition, investigation history
 and disclaimers against claims nobody made. Scope the finding directly:
