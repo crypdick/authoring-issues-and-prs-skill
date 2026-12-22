@@ -1,6 +1,6 @@
 {
   "name": "authoring-issues-and-prs",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Draft and edit GitHub issues, pull requests, and review comments using evidence from code, tests, and discussions.",
   "author": {
     "name": "Ricardo Decal"
