@@ -12,6 +12,7 @@ instructions and templates. Read the guidance for the item you're writing:
   feature request or investigation. Use this for rewrites too.
 - [Pull requests](references/pull-requests.md): check the patch, assess its
   tests and write the title and description, including for stacked PRs.
+  Before opening any PR, find or open the issue it addresses.
 - For a thread reply or inline review, use the comments section below.
 
 ## Give the reader context

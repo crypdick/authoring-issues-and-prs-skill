@@ -1,5 +1,16 @@
 # Pull requests
 
+## Issue first
+
+Every PR needs a related issue, including draft and stacked PRs. Follow
+the [issue guide](issues.md) to search open and closed issues. Reuse one
+that covers the change. If none does, open an issue first and wait for
+its URL before creating the PR. Link it in the PR body. A related PR
+or an issue about a different cause doesn't count.
+
+For a draft requested only in chat, don't post either item. If there's
+no matching issue, draft the issue alongside the PR.
+
 ## Check the patch against its base
 
 Check nearby code, tests and comparable merged PRs for conventions the
@@ -36,7 +47,7 @@ the work the patch avoids rather than claiming a speedup.
 Explain the failure, how the patch changes behavior and what you verified.
 Link the issue instead of copying its history. Omit unrelated checks.
 
-On GitHub, verify the base and closing references. A closing keyword on
-a PR targeting a non-default branch won't close the issue when that PR
-merges into its parent. Flag this and identify where closure still needs
-to happen.
+On GitHub, verify the base, linked issue and any closing references.
+A closing keyword on a PR targeting a non-default branch won't close
+the issue when that PR merges into its parent. Flag where closure still
+needs to happen.
