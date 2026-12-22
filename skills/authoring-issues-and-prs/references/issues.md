@@ -9,10 +9,10 @@ issue may already track one of them. If your finding changes what an open
 issue should ask for, edit that issue. Don't open a second one that
 contradicts it.
 
-Ask what one PR could close. If fixing one mechanism leaves a separately
-reproducible failure, track them separately. A finding with two causes
-that different changes would fix, such as a version bump and a build
-choice, is two issues. Don't split symptoms of the same cause. If it's
+For a fix request, ask what one PR could close. If fixing one mechanism
+leaves a separately reproducible failure, track the two separately. For
+example, a version bump and a build choice belong in separate issues
+if each fixes a different cause. Don't split symptoms of one cause. If it's
 unclear whether a trade-off is acceptable, ask about the user's expected
 behavior and use case before classifying it.
 
@@ -40,7 +40,25 @@ Drive the system's own entry point where you can. A stand-in that
 imitates its calls can miss the one detail that matters, so check any
 stand-in against the real path before trusting it.
 
-## Write the issue
+## Report an investigation
+
+An investigation can cover several findings that answer one question.
+Title it for that question or the answer. Open with what prompted the
+question and what you learned, not the first experiment you ran. Explain
+what the results change for maintainers, even if there's no request.
+
+Distinguish behavior seen in real workloads from what a synthetic case
+exposes. Separate measurements from estimates and prototypes from shipped
+changes. Show the control that distinguishes plausible causes. Keep only
+the workload details needed to interpret the comparison and the trade-offs
+that change the recommendation.
+
+For a roundup, explain which changes are worth doing first and which
+need a design decision. Keep the evidence for each priority next to the
+finding. Fold setup and raw results. Don't turn an overview into a set
+of unrelated fix requests.
+
+## Report a bug or request a change
 
 Title the observed problem, not the experiment. Name a trigger only if
 you isolated it. Open with the operation, expected behavior and failure.
@@ -81,6 +99,3 @@ script doesn't make it readable. Run the script in the form you post.
 - **Feature:** Name the missing capability and why it matters. A tracking
   issue may need only a sentence or two. Don't prescribe an implementation
   unless the choice matters.
-- **Investigation:** State the question and result. Show controls that
-  distinguish plausible causes. Keep workload details only when needed
-  to interpret the comparison. Put raw measurements below the conclusion.

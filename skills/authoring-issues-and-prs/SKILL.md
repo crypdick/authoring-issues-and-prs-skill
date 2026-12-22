@@ -15,24 +15,33 @@ instructions and templates. Read the guidance for the item you're writing:
   Before opening any PR, find or open the issue it addresses.
 - For a thread reply or inline review, use the comments section below.
 
-## Give the reader context
+## Decide what matters before writing
 
-Assume readers know the project but haven't seen your investigation.
-Lead with what matters for their decision. When a measurement is the
-point, name the operation and give the strongest supported result before
-explaining the setup. For a bug, establish the failure before the numbers.
+Assume readers know the project but haven't seen the investigation.
+Before drafting, identify their question, the answer, and what that
+answer should change for them. Use these to choose what leads and what
+to leave out. Don't turn them into a form for the reader.
 
-## Synthesize before writing
+For multiple findings, weigh the consequences, how likely readers are to
+hit the trigger, and the effort and trade-offs of a fix. A large effect
+on a contrived input tells you little about how often it happens.
+Organize around reader questions, not the order of discovery. Combine
+findings that share a cause and explain what makes one worth fixing first.
 
-Organize the post around the questions readers need answered, not the
-order of experiments, components or discoveries. For multiple findings:
+## Lead with the finding
 
-- Group findings by what they mean for the reader. Combine those that
-  share a cause.
-- Lead each bullet with the outcome. Where relevant, give the size of the
-  effect, the best-supported cause and what is fixed or still needs action.
-- State the conclusion readers would otherwise have to derive by comparing
-  numbers, interpreting a table or connecting separate paragraphs.
+Describe what happens, when, and why it matters. A measurement usually
+supports that finding. If removing the numbers leaves no point, explain
+the behavior before quantifying it. When the reader's question is itself
+quantitative, name the operation and answer it directly.
+
+- Measurement alone: “Peak memory fell by 40% in the import benchmark.”
+- Finding: “Memory use grows with file size because the importer holds
+  every row until parsing finishes. Processing rows in batches cut peak
+  memory by 40% in the benchmark.”
+
+State the conclusion readers would otherwise have to derive by comparing
+numbers, interpreting a table or connecting separate paragraphs.
 
 Account for every trial in the analysis. Keep the summary focused on what
 readers need to know. Fold what they need to verify it.
@@ -70,8 +79,8 @@ a correction, trigger, measurement or specific request. If the thread
 already covers it, tell the user instead of posting a recap.
 
 For one finding, say what's new in one to three sentences. For several,
-use short headings and outcome-first bullets. Fold tables and methodology
-under `<details>` in either case.
+use short headings and lead each bullet with the finding. Fold tables
+and methodology under `<details>` in either case.
 
 Correct errors and add missing results from the same experiment in your
 original comment. On a thread tracking successive experiments, give each
@@ -84,12 +93,27 @@ For inline feedback, point to the exact line. Say what should happen, what
 happens instead and why this line matters. State a known problem directly.
 Distinguish a bug the PR introduces from one it preserves.
 
-## Final edit and labels
+## Check what readers took away
 
 **Read the whole post with all details collapsed.** Can a maintainer skim
 the title, headings and start of each bullet or paragraph and tell what
 changed, why it matters and what still needs action? If they have to
 synthesize the findings themselves, rewrite before posting.
+
+For investigations and other multi-finding posts, give the final draft
+to a fresh subagent when delegation is available and permitted. Start
+without inherited history (in Codex, `fork_turns="none"`). Send only the
+[reviewer prompt](references/blind-review.md) followed by the title and
+what a reader sees with details collapsed. Don't include your intended
+takeaway, evidence files or earlier feedback.
+
+Compare its answers with the question, conclusion and priorities you
+identified before drafting. If the reader missed the point or had to
+guess, revise the wording, emphasis or context. Don't coach the reader.
+If you repeat the check, use a new reader. Verify facts separately. If
+a blind read isn't possible, use the questions for a self-check instead.
+
+## Final edit and labels
 
 Name the operation before referring to “that step.” Cut sentences that
 repeat a neighbor or recite table entries. Keep the interpretation.
