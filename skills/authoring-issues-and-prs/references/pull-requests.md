@@ -37,40 +37,33 @@ write path ran. Only a timed comparison shows how much faster it was.
 
 ## Write the title and description
 
-Title the change, not the investigation. If the PR resolves an issue, start
-the body with `Closes #123` on its own line (`Closes owner/repo#123` across
-repos). For partial fixes, link the issue and explain what's left instead.
+Title the change. If the verb is ambiguous, name the deliverable:
+“Add a benchmark for sparse reader wakeups” distinguishes adding coverage
+from running an experiment. If the PR resolves an issue, start the body
+with `Closes #123` on its own line (`Closes owner/repo#123` across repos).
+For a partial fix, link the issue and explain what remains.
 
-Lead with what changes for the caller and why. The issue owns the problem,
-root cause and runnable repro. Link to it rather than repeating them.
-Use the PR to explain how the patch works, what it costs and how you
-verified it. Omit unrelated checks.
+Lead with the effect on callers or the result that justifies the change.
+The issue owns the full repro. Explain implementation choices and costs
+only where they affect review.
 
 ## Explain the results
 
-Report the conclusion and the strongest evidence for it. Cut preliminary
-estimates, abandoned hypotheses and the order you ran experiments. Keep
-contrary results that affect the decision.
+Distinguish what this PR adds from what it measures. For example:
 
-Before a table, say what each comparison tests. Label the control and
-explain what it isolates. Interpret the result in words: what does it
-establish, and why does that matter for merging? For example, “The control
-skips the scan in both builds, so it measures the cost of maintaining the
-new index. We saw no slowdown in that case.”
+- Before: “The benchmark submits 400 readers, completes a producer and
+  checks dispatch counts. We compared the old and new builds.”
+- After: “The new benchmark shows that the earlier fix cut median CPU
+  time for producer completion and dispatch by 44% with 600 outputs and
+  400 waiting readers. With one output, both builds check one item per
+  reader and we saw no measurable change.”
 
-For repeated measurements, prefer means, sample counts and percentage
-changes to raw trials. Give before and after values, units and conditions.
-Say whether a percentage measures runtime reduction or throughput gain.
-Keep unlike conditions separate when pooling would hide a trade-off.
-Report uncertainty when it affects the conclusion.
-
-Distinguish a prototype from the exact patch. If you timed one operation,
-don't claim an end-to-end speedup. Without timings, describe the work
-the patch avoids. Link the comparison where it supports the claim.
-
-Keep the conclusion visible. If readers need more detail to evaluate or
-repeat the comparison, put just those details in a short `<details>`
-section. Omit the experiment log.
+Label the control and explain what it isolates. Give sample counts,
+units and before and after values. Distinguish runtime reduction from
+throughput gain. Report uncertainty that affects the decision. Separate
+unlike workloads and prototype results. Scope gains to the operation
+timed. Without timings, describe work avoided, not speed gained. Link
+the comparison and fold reproduction steps below the conclusion.
 
 ## Verify the link
 

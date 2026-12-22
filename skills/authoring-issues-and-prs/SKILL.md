@@ -17,9 +17,20 @@ instructions and templates. Read the guidance for the item you're writing:
 
 ## Give the reader context
 
-Assume readers know their project but haven't seen your benchmarks, logs or
-previous conversation. Read the opening without the title or thread. Can
-a maintainer tell what the caller wanted to do and why the result matters?
+Assume readers know the project but haven't seen your investigation.
+Lead with what matters for their decision. When a measurement is the
+point, name the operation and give the strongest supported result before
+explaining the setup. For a bug, establish the failure before the numbers.
+
+Verify more than you publish. Sort the evidence by what readers need:
+
+- **Keep visible:** what changes, why it matters, decisive evidence, and
+  contrary evidence or limits that change the conclusion.
+- **Fold under `<details>`:** material needed to reproduce or audit the
+  result, such as scripts, setup, full measurements, and control setup.
+- **Cut:** investigation history, routine checks, and details obvious
+  from the diff. Keep an assertion or setup detail if it rules out a
+  plausible alternative explanation.
 
 Read the thread before editing. Integrate new evidence in the original
 description instead of appending updates. Link evidence where it supports
@@ -62,13 +73,11 @@ Distinguish a bug the PR introduces from one it preserves.
 
 ## Final edit and labels
 
-Review the finished text before showing or posting it. For a PR, ask:
-
-- Can a maintainer tell what the results mean without interpreting the
-  table themselves?
-- For each paragraph, what would a reviewer lose if I cut it? Keep only
-  what helps them evaluate the change.
-- Am I reporting what we know or narrating how we learned it?
+Read just the first two sentences and any title. Can a maintainer tell
+what changed or went wrong, why it matters, and what the strongest
+evidence shows? Name the operation before referring to “that step.”
+Cut sentences that repeat a neighbor or recite table entries. Keep the
+interpretation a reader would otherwise have to infer.
 
 For a bug or performance regression report, point to both of these in
 the issue body itself:
