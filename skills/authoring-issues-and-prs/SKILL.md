@@ -40,6 +40,27 @@ quantitative, name the operation and answer it directly.
   every row until parsing finishes. Processing rows in batches cut peak
   memory by 40% in the benchmark.”
 
+Start with the simplest operation that exposes the problem. Explain what
+the system does for the user and why, then show which step causes trouble.
+Don't start halfway through the implementation.
+
+- Symptom: “Long log lines make the worker rescan the same text.”
+- Mechanism: “The worker looks for newlines to split what a task prints
+  into log records. Each record holds at most 16 KiB. If a task prints
+  a long line in one call, the worker searches the whole line, writes
+  16 KiB, then searches the rest again. It could limit each search to
+  the next 16 KiB.”
+
+Make each finding understandable on its own. Use the project's terms
+precisely. Introduce a change before reporting its results. Look for
+questions a reader would have to answer by guessing:
+
+- “Failure records”: Stored where?
+- “The prototype”: What prototype? What did it change?
+- “A large submission aborts the receiver”: Which receiver? Large in
+  what dimension?
+- “One job delays another”: Through what mechanism?
+
 State the conclusion readers would otherwise have to derive by comparing
 numbers, interpreting a table or connecting separate paragraphs.
 
@@ -55,8 +76,9 @@ readers need to know. Fold what they need to verify it.
   plausible alternative explanation.
 
 Read the thread before editing. Integrate new evidence in the original
-description instead of appending updates. Link evidence where it supports
-a claim. Say why a related issue matters (what its fix would leave broken,
+description instead of appending updates. Link selectively. A link should
+help readers investigate further, not fill a gap in the explanation.
+Say why a related issue matters (what its fix would leave broken,
 for example) or omit it. Don't end with a list of issue numbers. Prefer
 descriptive links to bare URLs or long SHAs.
 
@@ -108,10 +130,14 @@ what a reader sees with details collapsed. Don't include your intended
 takeaway, evidence files or earlier feedback.
 
 Compare its answers with the question, conclusion and priorities you
-identified before drafting. If the reader missed the point or had to
-guess, revise the wording, emphasis or context. Don't coach the reader.
-If you repeat the check, use a new reader. Verify facts separately. If
-a blind read isn't possible, use the questions for a self-check instead.
+identified before drafting. If a finding confused the reader, fix the
+explanation. Don't demote, fold or drop it just because it was hard to
+explain. If two findings sound alike, show how their causes differ or
+combine them if they share a cause.
+
+Don't coach the reader. If you repeat the check, use a new reader.
+Verify facts separately. If a blind read isn't possible, use the
+questions for a self-check instead.
 
 ## Final edit and labels
 

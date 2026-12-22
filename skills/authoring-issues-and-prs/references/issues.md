@@ -33,7 +33,8 @@ redundant calls doesn't tell you how much latency they added.
 Reduce the failure to a minimal runnable example. Replace real data with
 synthetic inputs and remove unrelated tasks. Run it and a control that
 changes one thing. Check for the same failure in both the original run
-and the reduced case, not just a similar symptom. Link the relevant code.
+and the reduced case, not just a similar symptom. Link to a specific
+line when it helps readers verify the cause.
 If the cause remains unclear, say what you ruled out and what's unknown.
 
 Drive the system's own entry point where you can. A stand-in that
@@ -51,7 +52,13 @@ Distinguish behavior seen in real workloads from what a synthetic case
 exposes. Separate measurements from estimates and prototypes from shipped
 changes. Show the control that distinguishes plausible causes. Keep only
 the workload details needed to interpret the comparison and the trade-offs
-that change the recommendation.
+that change the recommendation. If a single API call in a loop explains
+the cost, lead with that loop, not the benchmark that exposed it:
+
+> Waiting for all results two at a time with
+> `ready, pending = wait(pending, num_returns=2)` in a loop takes
+> quadratic work. Each call returns just two ready items but scans
+> and rebuilds the entire list of pending items.
 
 For a roundup, explain which changes are worth doing first and which
 need a design decision. Keep the evidence for each priority next to the
