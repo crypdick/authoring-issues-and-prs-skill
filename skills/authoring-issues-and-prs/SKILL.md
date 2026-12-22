@@ -17,9 +17,33 @@ instructions and templates. Read the guidance for the item you're writing:
 
 ## Give the reader context
 
-Assume readers know their project but haven't seen your benchmarks, logs or
-previous conversation. Read the opening without the title or thread. Can
-a maintainer tell what the caller wanted to do and why the result matters?
+Assume readers know the project but haven't seen your investigation.
+Lead with what matters for their decision. When a measurement is the
+point, name the operation and give the strongest supported result before
+explaining the setup. For a bug, establish the failure before the numbers.
+
+## Synthesize before writing
+
+Organize the post around the questions readers need answered, not the
+order of experiments, components or discoveries. For multiple findings:
+
+- Group findings by what they mean for the reader. Combine those that
+  share a cause.
+- Lead each bullet with the outcome. Where relevant, give the size of the
+  effect, the best-supported cause and what is fixed or still needs action.
+- State the conclusion readers would otherwise have to derive by comparing
+  numbers, interpreting a table or connecting separate paragraphs.
+
+Account for every trial in the analysis. Keep the summary focused on what
+readers need to know. Fold what they need to verify it.
+
+- **Keep visible:** what changes, why it matters, decisive evidence, and
+  contrary evidence or limits that change the conclusion.
+- **Fold under `<details>`:** material needed to reproduce or audit the
+  result, such as scripts, setup, full measurements, and control setup.
+- **Cut:** investigation history, routine checks, and details obvious
+  from the diff. Keep an assertion or setup detail if it rules out a
+  plausible alternative explanation.
 
 Read the thread before editing. Integrate new evidence in the original
 description instead of appending updates. Link evidence where it supports
@@ -45,9 +69,9 @@ Read the relevant code at the reviewed revision. Add only what's new:
 a correction, trigger, measurement or specific request. If the thread
 already covers it, tell the user instead of posting a recap.
 
-Shape an evidence comment like an issue: what is new for this thread in
-one to three sentences, then tables and methodology folded under
-`<details>`.
+For one finding, say what's new in one to three sentences. For several,
+use short headings and outcome-first bullets. Fold tables and methodology
+under `<details>` in either case.
 
 Correct errors and add missing results from the same experiment in your
 original comment. On a thread tracking successive experiments, give each
@@ -62,13 +86,13 @@ Distinguish a bug the PR introduces from one it preserves.
 
 ## Final edit and labels
 
-Review the finished text before showing or posting it. For a PR, ask:
+**Read the whole post with all details collapsed.** Can a maintainer skim
+the title, headings and start of each bullet or paragraph and tell what
+changed, why it matters and what still needs action? If they have to
+synthesize the findings themselves, rewrite before posting.
 
-- Can a maintainer tell what the results mean without interpreting the
-  table themselves?
-- For each paragraph, what would a reviewer lose if I cut it? Keep only
-  what helps them evaluate the change.
-- Am I reporting what we know or narrating how we learned it?
+Name the operation before referring to “that step.” Cut sentences that
+repeat a neighbor or recite table entries. Keep the interpretation.
 
 For a bug or performance regression report, point to both of these in
 the issue body itself:
