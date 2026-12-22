@@ -62,8 +62,16 @@ Distinguish a bug the PR introduces from one it preserves.
 
 ## Final edit and labels
 
-Review the finished text before showing or posting it. For a bug or
-performance regression, point to both of these in the body itself:
+Review the finished text before showing or posting it. For a PR, ask:
+
+- Can a maintainer tell what the results mean without interpreting the
+  table themselves?
+- For each paragraph, what would a reviewer lose if I cut it? Keep only
+  what helps them evaluate the change.
+- Am I reporting what we know or narrating how we learned it?
+
+For a bug or performance regression report, point to both of these in
+the issue body itself:
 
 - The opening states the operation, expected and actual behavior, and
   best-supported mechanism before the numbers. If the cause is unknown,

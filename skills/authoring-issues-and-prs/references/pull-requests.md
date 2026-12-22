@@ -1,5 +1,8 @@
 # Pull requests
 
+Write for someone deciding whether to merge, not someone reconstructing
+the investigation.
+
 ## Issue first
 
 Every PR needs a related issue, including draft and stacked PRs. Follow
@@ -38,14 +41,38 @@ Title the change, not the investigation. If the PR resolves an issue, start
 the body with `Closes #123` on its own line (`Closes owner/repo#123` across
 repos). For partial fixes, link the issue and explain what's left instead.
 
-Lead the prose with the result. For performance work, give the measured
-before and after values, units and test conditions, then link the comparison.
-Distinguish a prototype from the exact patch. If you only measured a single
-operation, don't claim an end-to-end speedup. Without timings, describe
-the work the patch avoids rather than claiming a speedup.
+Lead with what changes for the caller and why. The issue owns the problem,
+root cause and runnable repro. Link to it rather than repeating them.
+Use the PR to explain how the patch works, what it costs and how you
+verified it. Omit unrelated checks.
 
-Explain the failure, how the patch changes behavior and what you verified.
-Link the issue instead of copying its history. Omit unrelated checks.
+## Explain the results
+
+Report the conclusion and the strongest evidence for it. Cut preliminary
+estimates, abandoned hypotheses and the order you ran experiments. Keep
+contrary results that affect the decision.
+
+Before a table, say what each comparison tests. Label the control and
+explain what it isolates. Interpret the result in words: what does it
+establish, and why does that matter for merging? For example, “The control
+skips the scan in both builds, so it measures the cost of maintaining the
+new index. We saw no slowdown in that case.”
+
+For repeated measurements, prefer means, sample counts and percentage
+changes to raw trials. Give before and after values, units and conditions.
+Say whether a percentage measures runtime reduction or throughput gain.
+Keep unlike conditions separate when pooling would hide a trade-off.
+Report uncertainty when it affects the conclusion.
+
+Distinguish a prototype from the exact patch. If you timed one operation,
+don't claim an end-to-end speedup. Without timings, describe the work
+the patch avoids. Link the comparison where it supports the claim.
+
+Keep the conclusion visible. If readers need more detail to evaluate or
+repeat the comparison, put just those details in a short `<details>`
+section. Omit the experiment log.
+
+## Verify the link
 
 On GitHub, verify the base, linked issue and any closing references.
 A closing keyword on a PR targeting a non-default branch won't close
