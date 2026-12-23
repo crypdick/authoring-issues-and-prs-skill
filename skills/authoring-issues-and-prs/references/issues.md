@@ -16,9 +16,9 @@ if each fixes a different cause. Don't split symptoms of one cause. If it's
 unclear whether a trade-off is acceptable, ask about the user's expected
 behavior and use case before classifying it.
 
-Read the design note or header comment for a mechanism before calling
-its behavior a defect. If the cost is by design, say so and show what
-it costs. Don't present it as a bug, and don't drop it either.
+Compare observed behavior with the API contract, design notes and
+relevant code comments. Don't guess what the authors intended. If a
+documented trade-off matters to the reader, show its cost and benefit.
 
 ## Trace a failure before writing
 
@@ -29,6 +29,13 @@ competing explanations with a measurement or change that distinguishes them.
 Treat performance regressions as bugs regardless of label. Separate
 evidence that a mechanism exists from evidence of its cost. Counting
 redundant calls doesn't tell you how much latency they added.
+
+Test the strongest objection to your explanation. Does an existing
+optimization already avoid the work? How much would remain without the
+suspect step? For example, check whether decoded arrays already share
+the input bytes before blaming copies. Even a zero-copy decoder has to
+reconstruct the array objects. If you can't isolate the avoidable cost,
+report what you measured without attributing all of it to that step.
 
 Reduce the failure to a minimal runnable example. Replace real data with
 synthetic inputs and remove unrelated tasks. Run it and a control that
@@ -52,13 +59,16 @@ Distinguish behavior seen in real workloads from what a synthetic case
 exposes. Separate measurements from estimates and prototypes from shipped
 changes. Show the control that distinguishes plausible causes. Keep only
 the workload details needed to interpret the comparison and the trade-offs
-that change the recommendation. If a single API call in a loop explains
-the cost, lead with that loop, not the benchmark that exposed it:
+that change the recommendation.
 
-> Waiting for all results two at a time with
-> `ready, pending = wait(pending, num_returns=2)` in a loop takes
-> quadratic work. Each call returns just two ready items but scans
-> and rebuilds the entire list of pending items.
+Lead with the operation and the condition that triggers the problem.
+Vary incidental parameters before treating them as causes. Keep exact
+test values in the evidence unless they define the boundary.
+
+- Incidental: “Draining a list two results at a time takes quadratic work.”
+- Trigger: “Calling `ready, pending = wait(pending)` in a loop rescans
+  every remaining ref to rebuild `pending`. Collecting all results in
+  fixed-size batches takes quadratic work.”
 
 For a roundup, explain which changes are worth doing first and which
 need a design decision. Keep the evidence for each priority next to the
