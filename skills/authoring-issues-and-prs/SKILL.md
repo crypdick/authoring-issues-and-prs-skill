@@ -22,11 +22,20 @@ Before drafting, identify their question, the answer, and what that
 answer should change for them. Use these to choose what leads and what
 to leave out. Don't turn them into a form for the reader.
 
-For multiple findings, weigh the consequences, how likely readers are to
-hit the trigger, and the effort and trade-offs of a fix. A large effect
-on a contrived input tells you little about how often it happens.
+For each finding, ask what a maintainer would do or understand
+differently. Distinguish a failure to fix, work the system could avoid,
+and a trade-off that changes how callers use the API. A striking number
+alone isn't a reason to include an experiment.
+
+Use impact, frequency and effort to rank findings. A large effect on a
+synthetic input tells you little about how often it happens. Report
+failures and performance problems on supported API paths even when
+they're uncommon. A workaround doesn't invalidate the finding.
+
 Organize around reader questions, not the order of discovery. Combine
 findings that share a cause and explain what makes one worth fixing first.
+In long reports, number findings continuously across sections. Use the
+same numbers in supporting evidence so readers can refer to each item.
 
 ## Lead with the finding
 
@@ -129,11 +138,16 @@ without inherited history (in Codex, `fork_turns="none"`). Send only the
 what a reader sees with details collapsed. Don't include your intended
 takeaway, evidence files or earlier feedback.
 
-Compare its answers with the question, conclusion and priorities you
-identified before drafting. If a finding confused the reader, fix the
-explanation. Don't demote, fold or drop it just because it was hard to
-explain. If two findings sound alike, show how their causes differ or
-combine them if they share a cause.
+Compare the reader's answers with your intended conclusion and priorities.
+Resolve substantive objections before posting. Check disputed claims
+against the evidence. Correct errors, narrow unsupported claims or explain
+why the original conclusion holds.
+
+If a finding confused the reader, fix the explanation. Try replacing
+an abstract paragraph with a short example or code snippet. Don't demote,
+fold or drop a finding just because it was hard to explain. If two
+findings sound alike, show how their causes differ or combine them if
+they share a cause.
 
 Don't coach the reader. If you repeat the check, use a new reader.
 Verify facts separately. If a blind read isn't possible, use the
